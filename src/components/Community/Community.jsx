@@ -6,6 +6,7 @@ export default function Community() {
   const [posts, setPosts] = useState([]);
   const [newPostContent, setNewPostContent] = useState("");
   const [newPostImage, setNewPostImage] = useState("");
+  const [likedPosts, setLikedPosts] = useState(new Set());
 
   // Axios instance with token
   const api = axios.create({
@@ -16,24 +17,21 @@ export default function Community() {
   });
 
   // Fetch posts
- // Fetch posts
-const fetchPosts = async () => {
-  try {
-    const res = await api.get("/posts");
-    // If backend returns Page object
-    if (Array.isArray(res.data)) {
-      setPosts(res.data);
-    } else if (Array.isArray(res.data.content)) {
-      setPosts(res.data.content);
-    } else {
-      setPosts([]); // fallback
+  const fetchPosts = async () => {
+    try {
+      const res = await api.get("/posts");
+      if (Array.isArray(res.data)) {
+        setPosts(res.data);
+      } else if (Array.isArray(res.data.content)) {
+        setPosts(res.data.content);
+      } else {
+        setPosts([]);
+      }
+    } catch (err) {
+      console.error("Failed to fetch posts", err);
+      setPosts([]);
     }
-  } catch (err) {
-    console.error("Failed to fetch posts", err);
-    setPosts([]);
-  }
-};
-
+  };
 
   useEffect(() => {
     fetchPosts();
@@ -65,23 +63,26 @@ const fetchPosts = async () => {
     }
   };
 
-  // Like
-  const handleLikePost = async (postId) => {
-    try {
-      await api.post(`/posts/${postId}/likes`);
-      fetchPosts();
-    } catch (err) {
-      console.error("Failed to like post", err);
-    }
-  };
+  // Toggle Like
+  const handleToggleLike = async (postId) => {
+    const alreadyLiked = likedPosts.has(postId);
 
-  // Unlike
-  const handleUnlikePost = async (postId) => {
     try {
-      await api.delete(`/posts/${postId}/likes`);
-      fetchPosts();
+      if (alreadyLiked) {
+        await api.delete(`/posts/${postId}/likes`);
+        setLikedPosts((prev) => {
+          const newSet = new Set(prev);
+          newSet.delete(postId);
+          return newSet;
+        });
+      } else {
+        await api.post(`/posts/${postId}/likes`);
+        setLikedPosts((prev) => new Set(prev).add(postId));
+      }
+
+      fetchPosts(); // refresh likeCount
     } catch (err) {
-      console.error("Failed to unlike post", err);
+      console.error("Failed to toggle like", err);
     }
   };
 
@@ -152,16 +153,12 @@ const fetchPosts = async () => {
 
           <div className="flex gap-3 mt-3">
             <button
-              onClick={() => handleLikePost(p.postId)}
+              onClick={() => handleToggleLike(p.postId)}
               className="px-3 py-1 rounded border border-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
             >
-              👍 Like ({p.likeCount})
-            </button>
-            <button
-              onClick={() => handleUnlikePost(p.postId)}
-              className="px-3 py-1 rounded border border-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-            >
-              👎 Unlike ({p.likeCount})
+              {likedPosts.has(p.postId)
+                ? `💙 Unlike (${p.likeCount})`
+                : `👍 Like (${p.likeCount})`}
             </button>
             <button
               onClick={() => handleDeletePost(p.postId)}
@@ -173,8 +170,9 @@ const fetchPosts = async () => {
 
           {/* Comments Section */}
           <div className="mt-4">
-            <h3 className="font-semibold mb-2">Comments ({p.commentCount})</h3>
-            {/* Only form, since we don’t have full comment list */}
+            <h3 className="font-semibold mb-2">
+              Comments ({p.commentCount})
+            </h3>
             <form
               className="flex gap-2 mt-3"
               onSubmit={(e) => {
