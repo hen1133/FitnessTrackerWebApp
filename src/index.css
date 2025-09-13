@@ -29,4 +29,15 @@
   .label {
     @apply text-sm font-medium mb-1;
   }
+  .input-select {
+    @apply w-full px-4 py-2 rounded-xl border border-black/10 
+           bg-white dark:bg-white/10 
+           text-black dark:text-slate-100
+           focus:outline-none focus:ring-2 focus:ring-skyBrand
+           appearance-none;
+  }
+  .input-option {
+    @apply bg-white dark:bg-gray-800 
+           text-black dark:text-slate-100;
+  }
 }

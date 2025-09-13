@@ -63,14 +63,14 @@ export default function Welcome() {
 
       {/* About Me Section */}
       <div className="mt-10 max-w-2xl text-center">
-        <h2 className="text-2xl font-bold text-gray-500">About Me</h2>
+        <h2 className="text-2xl font-bold text-gray-500">About Us</h2>
         <p className="mt-4 text-gray-500">
           Welcome to our fitness tracker app! 🚀  
           We help you stay on top of your workouts, track health stats, and achieve your goals while connecting with a supportive community.
         </p>
 
         {/* Social Links */}
-        <div className="mt-6 flex justify-center space-x-6">
+        {/* <div className="mt-6 flex justify-center space-x-6">
           <a
             href="https://github.com/your-profile"
             target="_blank"
@@ -103,7 +103,7 @@ export default function Welcome() {
           >
             <Instagram size={24} />
           </a>
-        </div>
+        </div> */}
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ const router = createBrowserRouter([
       { index: true, element: <Welcome /> }, 
       { path: "dashboard", element: <ProtectedRoute><Dashboard /> </ProtectedRoute> }, 
       { path: "login", element: <Login /> },
-      { path: "register", element: <Register /> },
+      { path: "register", element:  <Register /> },
       { path: "forgot-password", element: <ForgotPassword /> },
       { path: "workouts", element:<ProtectedRoute> <Workouts /> </ProtectedRoute> },
       { path: "health", element:<ProtectedRoute><HealthStats /></ProtectedRoute>  },

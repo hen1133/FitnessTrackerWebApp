@@ -1,4 +1,5 @@
 import React from 'react'
+import { Sun, Moon } from 'lucide-react'
 
 export default function ThemeToggle() {
   const [mounted, setMounted] = React.useState(false)
@@ -26,8 +27,12 @@ export default function ThemeToggle() {
   if (!mounted) return null
 
   return (
-    <button onClick={toggle} className="btn" title="Toggle theme">
-      {dark ? 'Light Mode' : 'Dark Mode'}
+    <button
+      onClick={toggle}
+      className="p-2 rounded-full bg-gray-200 dark:bg-gray-100 transition-colors"
+      title="Toggle theme"
+    >
+      {dark ? <Sun size={20} className="text-blue-900" /> : <Moon size={20} className="text-gray-800" />}
     </button>
   )
 }
