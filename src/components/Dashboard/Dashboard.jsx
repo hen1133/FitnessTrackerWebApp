@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Card from "../Card";
+import DashboardGoals from "../DashboardGoals/DashboardGoals";
 import { Link } from "react-router-dom";
 import {
   LineChart,
@@ -97,24 +98,7 @@ export default function Dashboard() {
       </Card>
 
      
-      <Card title="Your Goals">
-        <div className="space-y-3">
-          {latestGoals.map((g, i) => (
-            <div key={i} className="p-3 rounded-xl bg-skyBrand/10">
-              <div className="flex justify-between mb-1">
-                <span>{g.desc}</span>
-                <span>{g.progress}%</span>
-              </div>
-              <div className="w-full h-2 rounded-full bg-black/10 overflow-hidden">
-                <div
-                  className="h-2 bg-skyBrand"
-                  style={{ width: g.progress + "%" }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </Card>
+     <DashboardGoals />
 
 
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 col-span-full">

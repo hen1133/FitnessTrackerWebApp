@@ -23,7 +23,7 @@ export default function Login() {
     initialValues: { email: "", password: "" },
     validationSchema,
     onSubmit: async (values, { setSubmitting, setStatus }) => {
-      setLoading(true); // show overlay
+      setLoading(true);
       try {
         const response = await axios.post("http://localhost:8080/auth/login", values, {
           headers: { "Content-Type": "application/json" },
@@ -126,6 +126,13 @@ export default function Login() {
             Sign up
           </Link>
         </div>
+        {/* Forgot Password link */}
+<div className="mt-2 text-center text-sm">
+  <Link to="/reset-password" className="underline text-blue-600">
+    Forgot Password?
+  </Link>
+</div>
+
 
         {/* Status message */}
         {formik.status && (

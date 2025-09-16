@@ -13,7 +13,9 @@ import Community from "./components/Community/Community";
 import Settings from "./components/Settings/Settings";
 import ProtectedRoute from "./Test/Test";
 import Welcome from "./components/Welcome/Welcome";
-
+import Nutriation from "./components/Nutriation/Nutriation";
+import ResetPassword from "./components/ResetPassword/ResetPassword";
+import YourWorkouts from "./components/YourWorkouts/YourWorkouts";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -23,8 +25,10 @@ const router = createBrowserRouter([
       { path: "dashboard", element: <ProtectedRoute><Dashboard /> </ProtectedRoute> }, 
       { path: "login", element: <Login /> },
       { path: "register", element:  <Register /> },
-      { path: "forgot-password", element: <ForgotPassword /> },
-      { path: "workouts", element:<ProtectedRoute> <Workouts /> </ProtectedRoute> },
+      {path:"/reset-password", element:<ResetPassword />} ,
+      { path: "workouts", element:<ProtectedRoute> <YourWorkouts /> </ProtectedRoute> },
+      { path: "nutriation", element:<ProtectedRoute><Nutriation /></ProtectedRoute>  },
+      //  {path:"/nutrition/:id" ,element:<ProtectedRoute><NutritionDetails /></ProtectedRoute>},
       { path: "health", element:<ProtectedRoute><HealthStats /></ProtectedRoute>  },
       { path: "goals", element: <ProtectedRoute><Goals /></ProtectedRoute> },
       { path: "community", element:<ProtectedRoute><Community /></ProtectedRoute>  },

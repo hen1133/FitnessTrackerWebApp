@@ -7,8 +7,7 @@ import image from "../../assets/images/image.png";
 import image2 from "../../assets/images/image2.jpg";
 import image1 from "../../assets/images/image1.png";
 import image3 from "../../assets/images/image7.png";
-
-// import image3 from "../../assets/images/image3.png";
+import Card from "../Card";
 
 export default function Welcome() {
   const navigate = useNavigate();
@@ -30,7 +29,7 @@ export default function Welcome() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6">
+    <div className="flex flex-col items-center justify-center min-h-screen p-6 space-y-16">
       {/* Image Slider Section */}
       <div className="w-full max-w-3xl relative overflow-hidden rounded-2xl shadow-lg">
         <img
@@ -61,50 +60,21 @@ export default function Welcome() {
         Get Started
       </button>
 
-      {/* About Me Section */}
+      {/* About Us Section */}
       <div className="mt-10 max-w-2xl text-center">
-        <h2 className="text-2xl font-bold text-gray-500">About Us</h2>
-        <p className="mt-4 text-gray-500">
-          Welcome to our fitness tracker app! 🚀  
-          We help you stay on top of your workouts, track health stats, and achieve your goals while connecting with a supportive community.
-        </p>
+  <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
+    About Us
+  </h2>
+  <p className="mt-4 text-gray-600 dark:text-gray-300">
+    Welcome to our fitness tracker app! 🚀  
+    We help you stay on top of your workouts, track health stats, 
+    and achieve your goals while connecting with a supportive community.
+  </p>
+</div>
 
-        {/* Social Links */}
-        {/* <div className="mt-6 flex justify-center space-x-6">
-          <a
-            href="https://github.com/your-profile"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-600 hover:text-black transition"
-          >
-            <Github size={24} />
-          </a>
-          <a
-            href="https://linkedin.com/in/your-profile"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-600 hover:text-blue-700 transition"
-          >
-            <Linkedin size={24} />
-          </a>
-          <a
-            href="https://twitter.com/your-profile"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-600 hover:text-sky-500 transition"
-          >
-            <Twitter size={24} />
-          </a>
-          <a
-            href="https://instagram.com/your-profile"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-600 hover:text-pink-500 transition"
-          >
-            <Instagram size={24} />
-          </a>
-        </div> */}
-      </div>
+     
+
+      
     </div>
   );
 }
