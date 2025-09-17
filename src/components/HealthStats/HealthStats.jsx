@@ -3,6 +3,7 @@ import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Card from "../Card";
+import GeneratePlan from "../GeneratePlane";
 import { Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -14,6 +15,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import Chatbot from "../Chatbot";
 
 // Register Chart.js components
 ChartJS.register(
@@ -344,7 +346,9 @@ export default function HealthStats() {
   return (
     <div className="p-6 space-y-6">
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
-
+  
+     <GeneratePlan/>
+        <Chatbot/>
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Health Metrics</h1>
         <button

@@ -27,32 +27,49 @@ export default function Workouts() {
     }
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    try {
-      if (editingWorkout) {
-        await axios.put(`${API_URL}/workouts/${editingWorkout.id}`, form, { headers: { Authorization: `Bearer ${token}` } });
-        toast.success("Workout updated successfully");
-        setEditingWorkout(null);
-      } else {
-        await axios.post(`${API_URL}/workouts`, form, { headers: { Authorization: `Bearer ${token}` } });
-        toast.success("Workout created successfully");
-      }
-      setForm({ name: "", description: "", isShared: false });
-      setShowForm(false);
-      fetchWorkouts();
-    } catch (err) {
-      console.error("Error saving workout:", err);
-      toast.error("Failed to save workout");
+async function handleSubmit(e) {
+  e.preventDefault();
+  try {
+    const payload = {
+      ...form,
+      isShared: Boolean(form.isShared), // ensure boolean
+    };
+
+    if (editingWorkout) {
+      await axios.put(`${API_URL}/workouts/${editingWorkout.id}`, payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+      toast.success("Workout updated successfully");
+      setEditingWorkout(null);
+    } else {
+      await axios.post(`${API_URL}/workouts`, payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+      toast.success("Workout created successfully");
     }
+
+    setForm({ name: "", description: "", isShared: false });
+    setShowForm(false);
+    fetchWorkouts();
+  } catch (err) {
+    console.error("Error saving workout:", err);
+    toast.error("Failed to save workout");
   }
+}
+
 
   function handleEdit(workout) {
     setEditingWorkout(workout);
     setForm({
       name: workout.name,
       description: workout.description || "",
-      isShared: workout.isShared || false,
+      isShared: workout.isShared,
     });
     setShowForm(true); // show form on edit
   }

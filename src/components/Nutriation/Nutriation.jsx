@@ -4,6 +4,9 @@ import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import { motion } from "framer-motion";
 import "react-toastify/dist/ReactToastify.css";
+import Chatbot from "../Chatbot";
+import GeneratePlan from "../GeneratePlane";
+import AnalyzeMealImage from "../AnalyzeMealImage";
 
 export default function Nutrition() {
   const token = localStorage.getItem("token");
@@ -164,7 +167,11 @@ export default function Nutrition() {
   return (
     <div className="p-6 space-y-12">
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
-
+      
+      
+        <AnalyzeMealImage/>
+          <GeneratePlan/>
+            <Chatbot/>
       {/* Hero Section */}
       <motion.div
         className="text-center space-y-3"

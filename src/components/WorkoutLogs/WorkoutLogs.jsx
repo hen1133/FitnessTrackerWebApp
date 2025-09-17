@@ -28,7 +28,7 @@ export default function WorkoutLogs() {
   // Fetch available workouts
   async function fetchWorkouts() {
     try {
-      const res = await axios.get(`${API_URL}/api/workouts`, {
+      const res = await axios.get(`${API_URL}/api/workouts?sort=name`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setWorkouts(res.data);

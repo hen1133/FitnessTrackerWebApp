@@ -5,6 +5,8 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Card from "../Card";
 import { motion, AnimatePresence } from "framer-motion";
+import Chatbot from './../Chatbot';
+import GeneratePlan from './../GeneratePlane';
 
 // --- Animated Text Component ---
 function AnimatedHeader() {
@@ -341,7 +343,9 @@ export default function Goals() {
 
       {/* Animated Header */}
       <AnimatedHeader />
-
+    
+    <GeneratePlan/>
+    <Chatbot/>
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Goals</h1>
         <motion.button

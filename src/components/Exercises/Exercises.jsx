@@ -73,7 +73,7 @@ export default function Exercises() {
       name: exercise.name || "",
       description: exercise.description || "",
       imageUrl: exercise.imageUrl || "",
-      hasWeights: exercise.hasWeights || false,
+      hasWeights: exercise.hasWeights,
       trackingMode: exercise.trackingMode || "TIME",
       category: exercise.category || "MIXED",
     });

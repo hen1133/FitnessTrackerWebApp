@@ -4,7 +4,8 @@ import Workouts from "../Workouts/Workouts";
 import Exercises from "../Exercises/Exercises";
 import WorkoutExercises from "../WorkoutExercises/WorkoutExercises";
 import WorkoutLogs from "../WorkoutLogs/WorkoutLogs";
-
+import Chatbot from "../Chatbot";
+import GeneratePlan from "../GeneratePlane";
 export default function YourWorkouts() {
   const [activeTab, setActiveTab] = useState("workouts");
   const [selectedWorkoutId, setSelectedWorkoutId] = useState(null);
@@ -41,6 +42,9 @@ export default function YourWorkouts() {
 
   return (
     <div className="p-5">
+      
+      <GeneratePlan/>
+      <Chatbot/>
       {/* Tabs */}
       <div className="flex justify-center gap-4 mb-5 border-b border-gray-300 dark:border-gray-600">
         {tabs.map((tab) => (
