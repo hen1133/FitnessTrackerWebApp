@@ -9,7 +9,7 @@ import GeneratePlan from "../GeneratePlane";
 import AnalyzeMealImage from "../AnalyzeMealImage";
 
 export default function Dashboard() {
-  // ✅ Mock Data
+ 
   const workoutData = [
     { day: "Mon", calories: 200 },
     { day: "Tue", calories: 350 },
@@ -28,13 +28,13 @@ export default function Dashboard() {
     { desc: "Lose 3kg in 1 month", progress: 35 },
   ];
 
-  // ✅ Activity States
+  //  Activity States
   const [steps, setSteps] = useState(0);
   const [water, setWater] = useState(0);
   const [calories, setCalories] = useState(0);
   const [bpm, setBpm] = useState(0);
 
-  // ✅ AI States
+ 
   const [chatOpen, setChatOpen] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
   const [chatInput, setChatInput] = useState("");
@@ -60,33 +60,7 @@ export default function Dashboard() {
     return () => clearInterval(interval);
   }, []);
 
-  // ✅ Chatbot API
-  // const sendMessage = async () => {
-  //   if (!chatInput.trim()) return;
-  //   const newMsg = { role: "user", text: chatInput };
-  //   setChatHistory((prev) => [...prev, newMsg]);
-  //   setChatInput("");
-
-  //   try {
-  //     const res = await axios.post("https://ahmedibrahim1.pythonanywhere.com/api/chatbot", {
-  //       message: newMsg.text,
-  //     });
-  //     setChatHistory((prev) => [...prev, { role: "bot", text: res.data }]);
-  //   } catch (err) {
-  //     setChatHistory((prev) => [...prev, { role: "bot", text: { message: "Error: Could not reach chatbot." } }]);
-  //   }
-  // };
-
-  // ✅ Plan Generator API
-  // const generatePlan = async (e) => {
-  //   e.preventDefault();
-  //   try {
-  //     const res = await axios.post("https://ahmedibrahim1.pythonanywhere.com/api/generate-plan", planForm);
-  //     setPlanResult(res.data);
-  //   } catch (err) {
-  //     setPlanResult({ error: "Failed to generate plan" });
-  //   }
-  // };
+ 
 
   return (
     <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 relative">

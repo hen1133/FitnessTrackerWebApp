@@ -10,7 +10,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="px-4 py-8 text-center text-xs opacity-70">
-        Fitness Tracker • Phase 1 UI • Built with React + Tailwind
+        Fitness Tracker • @2025 • All copyrights reserved.
          <div className="mt-6 flex justify-center space-x-6">
           <a
             href="https://github.com/your-profile"

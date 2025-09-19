@@ -29,7 +29,7 @@ export default function Signup() {
   const { login } = useAuth();
   const [dots, setDots] = useState("");
   const [preview, setPreview] = useState(null);
-  const [loading, setLoading] = useState(false); // ✅ for full-page overlay
+  const [loading, setLoading] = useState(false); 
 
   // Animated dots for redirect message
   useEffect(() => {

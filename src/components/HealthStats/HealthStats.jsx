@@ -178,7 +178,7 @@ function MetricList({ userMetrics, onEdit, onDelete }) {
             <tr className="border-b dark:border-white/10 hover:bg-beige/50 dark:hover:bg-white/10 transition-all">
               <th className="text-left p-2 dark:text-slate-100">Date</th>
               <th className="text-left p-2 dark:text-slate-100">Weight</th>
-              <th className="text-left p-2 dark:text-slate-100">Waist</th>
+              <th className="text-left p-2 dark:text-slate-100">height</th>
               <th className="text-left p-2 dark:text-slate-100">BMI</th>
               <th className="text-left p-2 dark:text-slate-100">Actions</th>
             </tr>
@@ -206,7 +206,7 @@ function MetricList({ userMetrics, onEdit, onDelete }) {
                 >
                   <td className="p-2">{metric.date}</td>
                   <td className="p-2">{metric.weight} kg</td>
-                  <td className="p-2">{metric.bodyMeasurements.waist} cm</td>
+                  <td className="p-2">{metric.height} cm</td>
                   <td className={`p-2 font-semibold ${bmiColor}`}>{bmi}</td>
                   <td className="p-2 flex gap-2">
                     <button className="btn btn-sm hover:scale-105 transition-transform duration-200" onClick={() => onEdit(metric)}>

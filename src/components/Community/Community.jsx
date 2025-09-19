@@ -1,4 +1,4 @@
-// src/pages/Community.jsx
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";

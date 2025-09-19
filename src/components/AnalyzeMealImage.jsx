@@ -1,10 +1,11 @@
-// src/components/AnalyzeMealImage.jsx
+
 import React, { useState } from "react";
 import axios from "axios";
 
 export default function AnalyzeMealImage() {
   const [isOpen, setIsOpen] = useState(false);
   const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -12,11 +13,16 @@ export default function AnalyzeMealImage() {
     setIsOpen(!isOpen);
     setResult(null);
     setFile(null);
+    setPreview(null);
   };
 
   const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
+    const selected = e.target.files[0];
+    setFile(selected);
     setResult(null);
+    if (selected) {
+      setPreview(URL.createObjectURL(selected));
+    }
   };
 
   const handleAnalyze = async () => {
@@ -60,10 +66,11 @@ export default function AnalyzeMealImage() {
         </button>
       )}
 
-      {/* Modal Form */}
+      {/* Modal */}
       {isOpen && (
         <div className="fixed inset-0 bg-black/30 flex justify-center items-start pt-24 z-50">
-          <div className="card w-96 p-5 flex flex-col space-y-4 max-h-[80vh] overflow-y-auto">
+          <div className="card w-[28rem] p-5 flex flex-col space-y-4 max-h-[80vh] overflow-y-auto">
+            {/* Header */}
             <div className="flex justify-between items-center">
               <h3 className="font-bold text-lg">Analyze Meal Image</h3>
               <button
@@ -82,6 +89,17 @@ export default function AnalyzeMealImage() {
               className="input"
             />
 
+            {/* Image Preview */}
+            {preview && (
+              <div className="flex justify-center">
+                <img
+                  src={preview}
+                  alt="Preview"
+                  className="max-h-40 rounded-lg shadow-md mt-2"
+                />
+              </div>
+            )}
+
             {/* Analyze Button */}
             <button
               className="btn"
@@ -94,15 +112,50 @@ export default function AnalyzeMealImage() {
             {/* Loader */}
             {loading && (
               <div className="flex justify-center items-center mt-2">
-                <div className="w-8 h-8 border-4 border-dashed rounded-full animate-spin border-primaryDark"></div>
+                <div className="w-8 h-8 border-4 border-dashed rounded-full animate-spin border-primaryDark dark:border-gray-50"></div>
               </div>
             )}
 
             {/* Result */}
-            {result && !result.error && (
-              <div className="mt-2 space-y-2">
-                <h4 className="font-bold text-center">Analysis Result</h4>
-                <pre className="text-sm">{JSON.stringify(result, null, 2)}</pre>
+            {result && !result.error && result.mealAnalysis && (
+              <div className="mt-4 space-y-4">
+                {/* Items Table */}
+                <h4 className="font-bold text-center">Meal Breakdown</h4>
+                <div className="overflow-x-auto">
+                  <table className="table-auto w-full border border-gray-300 text-sm">
+                    <thead className="bg-gray-200 dark:bg-gray-700">
+                      <tr>
+                        <th className="px-2 py-1 border">Item</th>
+                        <th className="px-2 py-1 border">Calories</th>
+                        <th className="px-2 py-1 border">Carbs (g)</th>
+                        <th className="px-2 py-1 border">Fat (g)</th>
+                        <th className="px-2 py-1 border">Protein (g)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {result.mealAnalysis.items.map((item, idx) => (
+                        <tr key={idx} className="text-center">
+                          <td className="px-2 py-1 border">{item.name}</td>
+                          <td className="px-2 py-1 border">{item.calories}</td>
+                          <td className="px-2 py-1 border">{item.carbsG}</td>
+                          <td className="px-2 py-1 border">{item.fatG}</td>
+                          <td className="px-2 py-1 border">{item.proteinG}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Totals */}
+                <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                  <h4 className="font-semibold text-center mb-2">Totals</h4>
+                  <div className="grid grid-cols-2 gap-2 text-sm">
+                    <div>Calories: {result.mealAnalysis.totalCalories}</div>
+                    <div>Carbs: {result.mealAnalysis.totalCarbs} g</div>
+                    <div>Fat: {result.mealAnalysis.totalFat} g</div>
+                    <div>Protein: {result.mealAnalysis.totalProtein} g</div>
+                  </div>
+                </div>
               </div>
             )}
 

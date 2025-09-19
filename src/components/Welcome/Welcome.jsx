@@ -55,7 +55,7 @@ export default function Welcome() {
       {/* Button */}
       <button
         onClick={handleGetStarted}
-        className="mt-6 px-6 py-3 bg-blue-900 text-white rounded-xl shadow hover:bg-blue-800 transition"
+        className="mt-6 px-6 py-3 bg-blue-900 text-white dark:btn-outline rounded-xl shadow hover:bg-blue-800 transition"
       >
         Get Started
       </button>

@@ -1,4 +1,4 @@
-// src/pages/FitnessDashboard.jsx
+
 import React, { useState } from "react";
 import Workouts from "../Workouts/Workouts";
 import Exercises from "../Exercises/Exercises";

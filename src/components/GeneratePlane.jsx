@@ -1,4 +1,4 @@
-// src/components/GeneratePlan.jsx
+
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -113,7 +113,7 @@ export default function GeneratePlan() {
             {/* Loader */}
             {loading && (
               <div className="flex justify-center items-center mt-4">
-                <div className="w-8 h-8 border-4 border-dashed rounded-full animate-spin border-primaryDark"></div>
+                <div className="w-8 h-8 border-4 border-dashed rounded-full animate-spin border-primaryDark dark:border-gray-50"></div>
               </div>
             )}
 

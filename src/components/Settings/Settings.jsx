@@ -1,4 +1,4 @@
-// src/pages/Settings.jsx
+
 import React, { useEffect, useState } from "react";
 import Card from "../Card";
 import { useAuth } from "../../context/AuthContext";

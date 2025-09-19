@@ -69,7 +69,7 @@ async function handleSubmit(e) {
     setForm({
       name: workout.name,
       description: workout.description || "",
-      isShared: workout.isShared,
+      isShared:workout.isShared,
     });
     setShowForm(true); // show form on edit
   }
