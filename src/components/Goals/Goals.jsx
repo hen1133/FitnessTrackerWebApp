@@ -1,12 +1,11 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Card from "../Card";
-import { motion, AnimatePresence } from "framer-motion";
-import Chatbot from './../Chatbot';
-import GeneratePlan from './../GeneratePlane';
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "framer-motion";
+import Chatbot from "./../Chatbot";
+import GeneratePlan from "./../GeneratePlane";
 
 // --- Animated Text Component ---
 function AnimatedHeader() {
@@ -15,12 +14,86 @@ function AnimatedHeader() {
       initial={{ opacity: 0, y: -40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, type: "spring" }}
-      className="text-xl sm:text-2xl md:text-3xl font-extrabold 
-                 text-blue-950 dark:text-white text-center 
-                 tracking-wide"
+      className="text-xl sm:text-2xl md:text-3xl font-extrabold text-primaryDark dark:text-white text-center tracking-wide"
     >
-      🌟 Track your Goals Every Day 🌟
+      Track your Goals Every Day
     </motion.h2>
+  );
+}
+
+// --- Motivational Tip Component ---
+function MotivationalTip() {
+  const tips = [
+    "Consistency beats intensity!",
+    "Small steps lead to big results!",
+    "Your health is your wealth!",
+    "Celebrate every victory, no matter how small!",
+  ];
+  const [tip, setTip] = useState(tips[0]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTip(tips[Math.floor(Math.random() * tips.length)]);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <motion.div
+      className="text-black dark:text-white text-center font-semibold mb-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+    >
+      💡 {tip}
+    </motion.div>
+  );
+}
+
+// --- ProgressCard Component with Circle Counter ---
+function ProgressCard({ title, count }) {
+  const getColors = (title) => {
+    switch (title) {
+      case "Not Started":
+        return "border-gray-500 text-gray-500 dark:text-gray-400";
+      case "In Progress":
+        return "border-sky-500 text-sky-500 dark:text-sky-400";
+      case "Achieved":
+        return "border-green-500 text-green-500 dark:text-green-400";
+      case "Abandoned":
+        return "border-red-500 text-red-500 dark:text-red-400";
+      default:
+        return "border-black text-black dark:text-white";
+    }
+  };
+
+  // Animated count using Framer Motion values
+  const motionValue = useMotionValue(0);
+  const rounded = useTransform(motionValue, (latest) => Math.round(latest));
+
+  useEffect(() => {
+    const controls = animate(motionValue, count, { duration: 1.2 });
+    return controls.stop;
+  }, [count, motionValue]);
+
+  return (
+    <motion.div
+      className="flex-1 text-center flex flex-col justify-center items-center"
+      whileHover={{ scale: 1.05 }}
+    >
+      {/* Circle Counter */}
+      <motion.div
+        className={`w-20 h-20 flex items-center justify-center rounded-full border-4 font-bold text-2xl ${getColors(
+          title
+        )}`}
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.6, type: "spring" }}
+      >
+        <motion.span>{rounded}</motion.span>
+      </motion.div>
+      {/* Title below */}
+      <h3 className={`mt-2 font-semibold ${getColors(title)}`}>{title}</h3>
+    </motion.div>
   );
 }
 
@@ -35,12 +108,11 @@ function GoalForm({ goalData, onSave, onCancel }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     let payload;
     if (goal.id) {
       payload = {
         description: goal.description,
-        CurrentWeight: parseFloat(goal.currentWeight),
+        currentWeight: parseFloat(goal.currentWeight),
         status: goal.status,
       };
     } else {
@@ -52,7 +124,6 @@ function GoalForm({ goalData, onSave, onCancel }) {
         status: goal.status || "NOT_STARTED",
       };
     }
-
     await onSave(payload, goal.id);
   };
 
@@ -123,18 +194,15 @@ function GoalForm({ goalData, onSave, onCancel }) {
             <div>
               <label className="label">Status</label>
               <select
-                className="w-full px-3 py-2 rounded-xl border border-gray-300 
-                           dark:border-gray-600 dark:bg-primaryDark dark:text-slate-100 
-                           bg-white text-black shadow-sm focus:outline-none focus:ring-2 
-                           focus:ring-blue-400 transition"
+                className="input-select"
                 name="status"
                 value={goal.status}
                 onChange={handleChange}
               >
-                <option value="NOT_STARTED">Not Started</option>
-                <option value="IN_PROGRESS">In Progress</option>
-                <option value="ACHIEVED">Achieved</option>
-                <option value="ABANDONED">Abandoned</option>
+                <option className="input-option" value="NOT_STARTED">Not Started</option>
+                <option className="input-option" value="IN_PROGRESS">In Progress</option>
+                <option className="input-option" value="ACHIEVED">Achieved</option>
+                <option className="input-option" value="ABANDONED">Abandoned</option>
               </select>
             </div>
 
@@ -158,15 +226,15 @@ function GoalList({ goals, onEdit, onDelete }) {
   const getStatusClass = (status) => {
     switch (status) {
       case "NOT_STARTED":
-        return "bg-gray-300 text-gray-800 dark:bg-gray-600 dark:text-gray-100";
+        return "text-gray-500 dark:text-gray-400";
       case "IN_PROGRESS":
-        return "bg-blue-400 text-white dark:bg-blue-600";
+        return "text-sky-500 dark:text-sky-400";
       case "ACHIEVED":
-        return "bg-green-400 text-white dark:bg-green-600";
+        return "text-green-500 dark:text-green-400";
       case "ABANDONED":
-        return "bg-red-400 text-white dark:bg-red-600";
+        return "text-red-500 dark:text-red-400";
       default:
-        return "";
+        return "text-black dark:text-white";
     }
   };
 
@@ -206,17 +274,16 @@ function GoalList({ goals, onEdit, onDelete }) {
                   <td className="p-2">{goal.targetWeight} kg</td>
                   <td className="p-2">{goal.currentWeight} kg</td>
                   <td className="p-2">{goal.deadline}</td>
-                  <td className="p-2">
-                    <span
-                      className={`px-2 py-1 rounded-full text-xs font-semibold ${getStatusClass(
-                        goal.status
-                      )}`}
-                    >
-                      {goal.status.replace("_", " ")}
-                    </span>
+                  <td
+                    className={`p-2 font-semibold ${getStatusClass(goal.status)}`}
+                  >
+                    {goal.status.replace("_", " ")}
                   </td>
                   <td className="p-2 flex gap-2">
-                    <button className="btn btn-sm" onClick={() => onEdit(goal)}>
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => onEdit(goal)}
+                    >
                       Edit
                     </button>
                     <button
@@ -270,7 +337,7 @@ export default function Goals() {
     fetchGoals();
   }, []);
 
-  // Save goal (create or update)
+  // Save goal
   const saveGoal = async (payload, id) => {
     try {
       if (id) {
@@ -337,17 +404,32 @@ export default function Goals() {
     );
   };
 
+  // Compute status counts
+  const statusCounts = goals.reduce((acc, g) => {
+    acc[g.status] = (acc[g.status] || 0) + 1;
+    return acc;
+  }, {});
+
   return (
     <div className="p-6 space-y-6">
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
-
-      {/* Animated Header */}
       <AnimatedHeader />
-    
-    <GeneratePlan/>
-    <Chatbot/>
+      <MotivationalTip />
+
+      {/* Status counters in circles */}
+      <div className="flex flex-wrap gap-6 justify-center">
+        <ProgressCard title="Not Started" count={statusCounts.NOT_STARTED || 0} />
+        <ProgressCard title="In Progress" count={statusCounts.IN_PROGRESS || 0} />
+        <ProgressCard title="Achieved" count={statusCounts.ACHIEVED || 0} />
+        <ProgressCard title="Abandoned" count={statusCounts.ABANDONED || 0} />
+      </div>
+
+      <div className="flex flex-col md:flex-row gap-4">
+        <GeneratePlan />
+        <Chatbot />
+      </div>
+
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Goals</h1>
         <motion.button
           whileTap={{ scale: 0.9 }}
           whileHover={{ scale: 1.05 }}
@@ -361,7 +443,6 @@ export default function Goals() {
         </motion.button>
       </div>
 
-      {/* Goal Form */}
       {showForm && (
         <GoalForm
           goalData={editingGoal || emptyGoal}
@@ -372,8 +453,6 @@ export default function Goals() {
           }}
         />
       )}
-
-      {/* Goal List */}
       <GoalList goals={goals} onEdit={editGoal} onDelete={deleteGoal} />
     </div>
   );

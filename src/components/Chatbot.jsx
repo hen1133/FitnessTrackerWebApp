@@ -102,7 +102,7 @@ export default function Chatbot() {
         className="btn"
         disabled={loading || !message.trim()}
       >
-        {loading ? "Sending..." : "Send"}
+        {loading ? "Send" : "Send"}
       </button>
     </div>
   )}

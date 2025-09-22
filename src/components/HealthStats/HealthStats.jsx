@@ -3,6 +3,7 @@ import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Card from "../Card";
+import HealthSummary from "../HealthSummary/HealthSummary";
 import GeneratePlan from "../GeneratePlane";
 import { Line } from "react-chartjs-2";
 import {
@@ -170,6 +171,11 @@ function MetricForm({ metricData, onSave, onCancel }) {
 
 // --- MetricList Component ---
 function MetricList({ userMetrics, onEdit, onDelete }) {
+
+  const sortedMetrics = [...userMetrics].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
+
   return (
     <Card title="Your Metrics">
       <div className="overflow-x-auto max-h-96">
@@ -359,6 +365,8 @@ export default function HealthStats() {
         </button>
       </div>
 
+      <HealthSummary metrics={metrics} />
+
       {showForm && (
         <MetricForm
           metricData={editingMetric || emptyMetric}
@@ -368,10 +376,47 @@ export default function HealthStats() {
       )}
 
       {metrics.length > 0 && (
-        <Card title="Weight Trend">
-          <Line data={chartData} options={{ responsive: true, plugins: { legend: { display: false } } }} />
-        </Card>
-      )}
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {/* Weight Chart */}
+    <Card title="Weight Trend">
+      <Line
+        data={{
+          labels: metrics.map((m) => m.date),
+          datasets: [
+            {
+              label: "Weight (kg)",
+              data: metrics.map((m) => m.weight),
+              borderColor: "rgb(37, 99, 235)",
+              backgroundColor: "rgba(37, 99, 235, 0.2)",
+              tension: 0.3,
+            },
+          ],
+        }}
+        options={{ responsive: true, plugins: { legend: { display: false } } }}
+      />
+    </Card>
+
+    {/* BMI Chart */}
+    <Card title="BMI Trend">
+      <Line
+        data={{
+          labels: metrics.map((m) => m.date),
+          datasets: [
+            {
+              label: "BMI",
+              data: metrics.map((m) => (m.weight / ((m.height / 100) ** 2)).toFixed(1)),
+              borderColor: "rgb(239, 68, 68)", // red
+              backgroundColor: "rgba(239, 68, 68, 0.2)",
+              tension: 0.3,
+            },
+          ],
+        }}
+        options={{ responsive: true, plugins: { legend: { display: false } } }}
+      />
+    </Card>
+  </div>
+)}
+
 
       <MetricList userMetrics={metrics} onEdit={editMetric} onDelete={deleteMetric} />
     </div>

@@ -7,9 +7,12 @@ import axios from "axios";
 import Chatbot from "../Chatbot";
 import GeneratePlan from "../GeneratePlane";
 import AnalyzeMealImage from "../AnalyzeMealImage";
+import DashLatestWorkouts from "../DashLatestWorkouts/DashLatestWorkouts";
 
 export default function Dashboard() {
- 
+  // const API_URL = "http://localhost:8080/api";
+  // const token = localStorage.getItem("token");
+
   const workoutData = [
     { day: "Mon", calories: 200 },
     { day: "Tue", calories: 350 },
@@ -19,31 +22,36 @@ export default function Dashboard() {
     { day: "Sat", calories: 500 },
     { day: "Sun", calories: 250 },
   ];
-  const latestWorkouts = [
-    { date: "2025-09-01", name: "Running • 20 min", calories: 180 },
-    { date: "2025-09-02", name: "Push Day • 45 min", calories: 360 },
-  ];
-  const latestGoals = [
-    { desc: "Run 5km under 30min", progress: 60 },
-    { desc: "Lose 3kg in 1 month", progress: 35 },
-  ];
 
-  //  Activity States
+  // Latest workouts (from API)
+  // const [latestWorkouts, setLatestWorkouts] = useState([]);
+
+  // useEffect(() => {
+  //   fetchLatestWorkouts();
+  // }, []);
+
+  // async function fetchLatestWorkouts() {
+  //   try {
+  //     const res = await axios.get(`${API_URL}/workouts?sort=name`, {
+  //       headers: { Authorization: `Bearer ${token}` },
+  //     });
+  //     // Take the latest 5 workouts
+  //     const latest = res.data.slice(0, 4).map((w) => ({
+  //       name: w.name,
+  //     }));
+  //     setLatestWorkouts(latest);
+  //   } catch (err) {
+  //     console.error("Error fetching latest workouts:", err);
+  //     setLatestWorkouts([]);
+  //   }
+  // }
+
+  // Activity States
   const [steps, setSteps] = useState(0);
   const [water, setWater] = useState(0);
   const [calories, setCalories] = useState(0);
   const [bpm, setBpm] = useState(0);
 
- 
-  const [chatOpen, setChatOpen] = useState(false);
-  const [chatHistory, setChatHistory] = useState([]);
-  const [chatInput, setChatInput] = useState("");
-
-  const [showPlanForm, setShowPlanForm] = useState(false);
-  const [planResult, setPlanResult] = useState(null);
-  const [planForm, setPlanForm] = useState({ weight: "", height: "", goal: "bulking", culture: "Egyptian" });
-
-  // Animate counters
   useEffect(() => {
     let s = 0, w = 0, c = 0, h = 0;
     const interval = setInterval(() => {
@@ -59,8 +67,6 @@ export default function Dashboard() {
     }, 50);
     return () => clearInterval(interval);
   }, []);
-
- 
 
   return (
     <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 relative">
@@ -78,19 +84,23 @@ export default function Dashboard() {
       </Card>
 
       {/* Latest Workouts */}
-      <Card title="Latest Workouts">
-        <ul className="space-y-2">
-          {latestWorkouts.map((w, i) => (
-            <li key={i} className="flex justify-between items-center p-3 rounded-xl bg-skyBrand/10">
-              <span>{w.date} – {w.name}</span>
-              <span className="font-semibold">{w.calories} cal</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
-
+      {/* <Card title="Latest Workouts">
+        {latestWorkouts.length > 0 ? (
+          <ul className="space-y-2">
+            {latestWorkouts.map((w, i) => (
+              <li key={i} className="flex justify-between items-center p-3 rounded-xl bg-skyBrand/10">
+                <span>{w.name}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-gray-500 text-sm">No recent workouts found</p>
+        )}
+      </Card> */}
+         <DashLatestWorkouts />
       <DashboardGoals />
-         <GeneratePlan/>
+      <GeneratePlan />
+
       {/* Activity Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 col-span-full">
         {/* Steps */}
@@ -99,8 +109,10 @@ export default function Dashboard() {
           <span className="text-3xl font-bold mt-2">{steps.toLocaleString()}</span>
           <span className="text-sm opacity-80">50% of your goal</span>
           <div className="w-full h-2 bg-black/10 dark:bg-white/20 rounded-full mt-3 overflow-hidden">
-            <div className="h-2 bg-sky-500 rounded-full transition-all duration-700"
-              style={{ width: `${(steps / 17000) * 100}%` }}></div>
+            <div
+              className="h-2 bg-sky-500 rounded-full transition-all duration-700"
+              style={{ width: `${(steps / 17000) * 100}%` }}
+            ></div>
           </div>
         </div>
 
@@ -149,7 +161,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-<Chatbot/>
+
+      <Chatbot />
       {/* <AnalyzeMealImage/> */}
     </div>
   );

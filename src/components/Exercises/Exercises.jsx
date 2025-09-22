@@ -80,17 +80,43 @@ export default function Exercises() {
     setShowForm(true);
   }
 
-  async function handleDelete(id) {
-    try {
-      await axios.delete(`${API_URL}/exercises/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      toast.success("Exercise deleted");
-      fetchExercises();
-    } catch (err) {
-      console.error("Error deleting exercise:", err);
-      toast.error("Failed to delete exercise");
-    }
+  // Confirm delete
+  function confirmDelete(exercise) {
+    toast.info(
+      <div>
+        <p className="mb-2">Delete exercise "{exercise.name}"?</p>
+        <div className="flex gap-2">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className=" px-3 py-1 bg-red-500 text-white rounded"
+            onClick={async () => {
+              try {
+                await axios.delete(`${API_URL}/exercises/${exercise.id}`, {
+                  headers: { Authorization: `Bearer ${token}` },
+                });
+                toast.success("Exercise deleted");
+                fetchExercises();
+              } catch (err) {
+                console.error("Error deleting exercise:", err);
+                toast.error("Failed to delete exercise");
+              } finally {
+                toast.dismiss();
+              }
+            }}
+          >
+            Yes, delete
+          </motion.button>
+          <button
+            className="px-3 py-1 bg-gray-300 rounded"
+            onClick={() => toast.dismiss()}
+          >
+            Cancel
+          </button>
+        </div>
+      </div>,
+      { autoClose: false }
+    );
   }
 
   return (
@@ -99,12 +125,14 @@ export default function Exercises() {
 
       {/* Add Exercise Button */}
       {!showForm && (
-        <button
-          className="btn px-4 py-1 text-sm dark:btn-outline w-max mb-4"
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="btn dark:btn-outline px-4 py-1 text-sm w-max mb-4"
           onClick={() => { setShowForm(true); setEditingExercise(null); }}
         >
           + Add Exercise
-        </button>
+        </motion.button>
       )}
 
       {/* Add/Edit Exercise Form */}
@@ -155,7 +183,7 @@ export default function Exercises() {
                 >
                   <option value="MIXED" className="input-option">MIXED</option>
                   <option value="CARDIO" className="input-option">CARDIO</option>
-                  <option value="STRENGTH"className="input-option">STRENGTH</option>
+                  <option value="STRENGTH" className="input-option">STRENGTH</option>
                 </select>
               </div>
 
@@ -176,15 +204,23 @@ export default function Exercises() {
                   onChange={(e) => setForm({ ...form, trackingMode: e.target.value })}
                 >
                   <option value="TIME" className="input-option">TIME</option>
-                  <option value="REPS"className="input-option">REPS</option>
+                  <option value="REPS" className="input-option">REPS</option>
                 </select>
               </div>
 
               <div className="col-span-2 flex gap-2">
-                <button className="btn mt-2">
-                  {editingExercise ? "Update Exercise" : "Add Exercise"}
-                </button>
-                <button type="button" className="btn-outline mt-2" onClick={() => setShowForm(false)}>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="btn mt-2"
+                >
+                  {editingExercise ? "Update Exercise" : "Save Exercise"}
+                </motion.button>
+                <button
+                  type="button"
+                  className="btn-outline mt-2"
+                  onClick={() => setShowForm(false)}
+                >
                   Cancel
                 </button>
               </div>
@@ -205,20 +241,107 @@ export default function Exercises() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 layout
-                className="flex items-center justify-between p-3 rounded-xl dark:text-slate-800 bg-white dark:bg-sky-200 transition-colors duration-300"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 rounded-xl 
+                           bg-skyBrand/10 dark:bg-skyBrand/20 
+                           text-black dark:text-slate-100 
+                           transition-colors duration-300"
               >
-                <div>
-                  <strong>{ex.name}</strong> {ex.description && `• ${ex.description}`}
+                <div className="flex items-center gap-3">
+                  {ex.imageUrl && (
+                    <img
+                      src={ex.imageUrl}
+                      alt={ex.name}
+                      className="w-16 h-16 object-cover rounded-lg border"
+                    />
+                  )}
+                  <div>
+                    <strong>{ex.name}</strong>
+                    {ex.description && <p className="text-sm">{ex.description}</p>}
+                  </div>
                 </div>
                 <div className="flex gap-2">
-                  <button className="btn-outline" onClick={() => handleEdit(ex)}>Edit</button>
-                  <button className="btn" onClick={() => handleDelete(ex.id)}>Delete</button>
+                  <button
+                    className="btn-outline"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleEdit(ex);
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="btn hover:opacity-90"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      confirmDelete(ex);
+                    }}
+                  >
+                    Delete
+                  </button>
                 </div>
               </motion.li>
             ))}
           </AnimatePresence>
         </ul>
       </Card>
+
+      {/* 🔹 Recommended Exercises Section */}
+      <h2 className="text-2xl font-bold mt-10 mb-6">Recommended Exercises</h2>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            id: 1,
+            title: "Push-Ups",
+            desc: "Build upper body strength with classic push-ups.",
+            img: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80",
+          },
+          {
+            id: 2,
+            title: "Plank",
+            desc: "Strengthen your core with a steady plank hold.",
+            img: "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80",
+          },
+          {
+            id: 3,
+            title: "Jumping Jacks",
+            desc: "A great warm-up for your cardio workouts.",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMa74y49T8Izrz6fqDXMosCLToA3tDIkCKI2H3w9Z_b9eAhECK8AriQMk&s",
+          },
+        ].map((r) => (
+          <motion.div
+            key={r.id}
+            whileHover={{ scale: 1.03 }}
+            className="card overflow-hidden"
+          >
+            <img
+              src={r.img}
+              alt={r.title}
+              className="w-full h-48 object-cover rounded-xl"
+            />
+            <div className="mt-4">
+              <h3 className="text-lg font-semibold">{r.title}</h3>
+              <p className="text-sm text-gray-600 dark:text-white">{r.desc}</p>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setForm({
+                    ...form,
+                    name: r.title,
+                    description: r.desc,
+                    imageUrl: r.img,
+                  });
+                  setShowForm(true);
+                  toast.info("Added to form, click Save to add.");
+                }}
+                className="mt-3 btn-outline"
+              >
+                Add to My Exercises
+              </motion.button>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }
