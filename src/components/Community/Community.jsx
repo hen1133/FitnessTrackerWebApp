@@ -14,6 +14,7 @@ export default function Community() {
   const [showComments, setShowComments] = useState({});
   const [animateLikes, setAnimateLikes] = useState({});
   const [animateComments, setAnimateComments] = useState({});
+  
 
   const api = axios.create({
     baseURL: "http://localhost:8080/api",

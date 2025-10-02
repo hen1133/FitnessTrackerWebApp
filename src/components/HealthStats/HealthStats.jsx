@@ -18,7 +18,6 @@ import {
 } from "chart.js";
 import Chatbot from "../Chatbot";
 
-// Register Chart.js components
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -76,7 +75,10 @@ function MetricForm({ metricData, onSave, onCancel }) {
         height: parseFloat(metrics.height),
         bmi: parseFloat(bmi) || 0,
         bodyMeasurements: Object.fromEntries(
-          Object.entries(metrics.bodyMeasurements).map(([k, v]) => [k, parseFloat(v)])
+          Object.entries(metrics.bodyMeasurements).map(([k, v]) => [
+            k,
+            parseFloat(v),
+          ])
         ),
         date: metrics.date,
       };
@@ -101,7 +103,9 @@ function MetricForm({ metricData, onSave, onCancel }) {
       <form className="grid grid-cols-2 gap-4" onSubmit={handleSubmit}>
         {topFields.map((key) => (
           <div key={key}>
-            <label className="label">{key.charAt(0).toUpperCase() + key.slice(1)}</label>
+            <label className="label">
+              {key.charAt(0).toUpperCase() + key.slice(1)}
+            </label>
             <input
               className="input hover:scale-105 transform transition-all duration-200"
               type="number"
@@ -121,25 +125,19 @@ function MetricForm({ metricData, onSave, onCancel }) {
           <div className="w-full bg-gray-200 rounded-full h-4 dark:bg-gray-700 mt-1">
             <div
               className={`h-4 rounded-full ${bmiColor} transition-all duration-500`}
-              style={{ width: bmi && bmi !== "—" ? `${Math.min(bmi * 4, 100)}%` : "0%" }}
+              style={{
+                width: bmi && bmi !== "—" ? `${Math.min(bmi * 4, 100)}%` : "0%",
+              }}
             ></div>
           </div>
         </div>
 
-        {/* <div className="col-span-2">
-          <button
-            type="button"
-            className="btn-outline w-full"
-            onClick={() => setShowMeasurements(!showMeasurements)}
-          >
-            {showMeasurements ? "Hide Body Measurements" : "Show Body Measurements"}
-          </button>
-        </div> */}
-
         {showMeasurements &&
           measurementFields.map((key) => (
             <div key={key}>
-              <label className="label">{key.charAt(0).toUpperCase() + key.slice(1)}</label>
+              <label className="label">
+                {key.charAt(0).toUpperCase() + key.slice(1)}
+              </label>
               <input
                 className="input hover:scale-105 transform transition-all duration-200"
                 type="number"
@@ -153,7 +151,10 @@ function MetricForm({ metricData, onSave, onCancel }) {
           ))}
 
         <div className="col-span-2 flex gap-2">
-          <button className="btn hover:scale-105 transition-transform duration-200" type="submit">
+          <button
+            className="btn hover:scale-105 transition-transform duration-200"
+            type="submit"
+          >
             {metrics.id ? "Update Metric" : "Save Metric"}
           </button>
           <button
@@ -171,11 +172,6 @@ function MetricForm({ metricData, onSave, onCancel }) {
 
 // --- MetricList Component ---
 function MetricList({ userMetrics, onEdit, onDelete }) {
-
-  const sortedMetrics = [...userMetrics].sort(
-    (a, b) => new Date(b.date) - new Date(a.date)
-  );
-
   return (
     <Card title="Your Metrics">
       <div className="overflow-x-auto max-h-96">
@@ -184,7 +180,7 @@ function MetricList({ userMetrics, onEdit, onDelete }) {
             <tr className="border-b dark:border-white/10 hover:bg-beige/50 dark:hover:bg-white/10 transition-all">
               <th className="text-left p-2 dark:text-slate-100">Date</th>
               <th className="text-left p-2 dark:text-slate-100">Weight</th>
-              <th className="text-left p-2 dark:text-slate-100">height</th>
+              <th className="text-left p-2 dark:text-slate-100">Height</th>
               <th className="text-left p-2 dark:text-slate-100">BMI</th>
               <th className="text-left p-2 dark:text-slate-100">Actions</th>
             </tr>
@@ -192,13 +188,19 @@ function MetricList({ userMetrics, onEdit, onDelete }) {
           <tbody>
             {userMetrics.length === 0 && (
               <tr>
-                <td colSpan="5" className="text-center py-4 dark:text-slate-100">
+                <td
+                  colSpan="5"
+                  className="text-center py-4 dark:text-slate-100"
+                >
                   No metrics found
                 </td>
               </tr>
             )}
-            {userMetrics.map((metric, idx) => {
-              const bmi = (metric.weight / ((metric.height / 100) ** 2)).toFixed(1);
+            {userMetrics.map((metric) => {
+              const bmi = (
+                metric.weight /
+                (metric.height / 100) ** 2
+              ).toFixed(1);
               const bmiColor =
                 bmi < 18.5
                   ? "text-yellow-500"
@@ -208,17 +210,23 @@ function MetricList({ userMetrics, onEdit, onDelete }) {
               return (
                 <tr
                   key={metric.id}
-                  className={`hover:bg-beige/30 dark:hover:bg-white/20 transition-all duration-300 animate-fadeIn`}
+                  className="hover:bg-beige/30 dark:hover:bg-white/20 transition-all duration-300 animate-fadeIn"
                 >
                   <td className="p-2">{metric.date}</td>
                   <td className="p-2">{metric.weight} kg</td>
                   <td className="p-2">{metric.height} cm</td>
                   <td className={`p-2 font-semibold ${bmiColor}`}>{bmi}</td>
                   <td className="p-2 flex gap-2">
-                    <button className="btn btn-sm hover:scale-105 transition-transform duration-200" onClick={() => onEdit(metric)}>
+                    <button
+                      className="btn btn-sm hover:scale-105 transition-transform duration-200"
+                      onClick={() => onEdit(metric)}
+                    >
                       Edit
                     </button>
-                    <button className="btn-outline btn-sm hover:scale-105 transition-transform duration-200" onClick={() => onDelete(metric.id)}>
+                    <button
+                      className="btn-outline btn-sm hover:scale-105 transition-transform duration-200"
+                      onClick={() => onDelete(metric.id)}
+                    >
                       Delete
                     </button>
                   </td>
@@ -260,7 +268,9 @@ export default function HealthStats() {
   const fetchMetrics = async () => {
     setLoading(true);
     try {
-      const res = await axios.get(BASE_URL, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.get(BASE_URL, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       setMetrics(res.data);
     } catch (err) {
       console.error(err);
@@ -326,7 +336,10 @@ export default function HealthStats() {
           >
             Yes, delete
           </button>
-          <button className="px-3 py-1 bg-gray-300 rounded" onClick={() => toast.dismiss()}>
+          <button
+            className="px-3 py-1 bg-gray-300 rounded"
+            onClick={() => toast.dismiss()}
+          >
             Cancel
           </button>
         </div>
@@ -335,90 +348,102 @@ export default function HealthStats() {
     );
   };
 
-  // Optional: weight trend chart
-  const chartData = {
-    labels: metrics.map((m) => m.date),
-    datasets: [
-      {
-        label: "Weight (kg)",
-        data: metrics.map((m) => m.weight),
-        borderColor: "rgb(37, 99, 235)",
-        backgroundColor: "rgba(37, 99, 235, 0.2)",
-        tension: 0.3,
-      },
-    ],
-  };
+  // Different sorting for table vs charts
+  const sortedMetricsTable = [...metrics].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
+  const sortedMetricsCharts = [...metrics].sort(
+    (a, b) => new Date(a.date) - new Date(b.date)
+  );
 
   return (
     <div className="p-6 space-y-6">
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
-  
-     <GeneratePlan/>
-        <Chatbot/>
+
+      <GeneratePlan />
+      <Chatbot />
+
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Health Metrics</h1>
         <button
           className="btn-outline hover:scale-105 transition-transform duration-200"
-          onClick={() => { setShowForm(!showForm); setEditingMetric(null); }}
+          onClick={() => {
+            setShowForm(!showForm);
+            setEditingMetric(null);
+          }}
         >
           {showForm ? "Close Form" : "Add Metric +"}
         </button>
       </div>
 
-      <HealthSummary metrics={metrics} />
+      <HealthSummary metrics={sortedMetricsTable} />
 
       {showForm && (
         <MetricForm
           metricData={editingMetric || emptyMetric}
           onSave={saveMetric}
-          onCancel={() => { setShowForm(false); setEditingMetric(null); }}
+          onCancel={() => {
+            setShowForm(false);
+            setEditingMetric(null);
+          }}
         />
       )}
 
-      {metrics.length > 0 && (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {/* Weight Chart */}
-    <Card title="Weight Trend">
-      <Line
-        data={{
-          labels: metrics.map((m) => m.date),
-          datasets: [
-            {
-              label: "Weight (kg)",
-              data: metrics.map((m) => m.weight),
-              borderColor: "rgb(37, 99, 235)",
-              backgroundColor: "rgba(37, 99, 235, 0.2)",
-              tension: 0.3,
-            },
-          ],
-        }}
-        options={{ responsive: true, plugins: { legend: { display: false } } }}
+      {sortedMetricsCharts.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Weight Chart */}
+          <Card title="Weight Trend">
+            <Line
+              data={{
+                labels: sortedMetricsCharts.map((m) => m.date),
+                datasets: [
+                  {
+                    label: "Weight (kg)",
+                    data: sortedMetricsCharts.map((m) => m.weight),
+                    borderColor: "rgb(37, 99, 235)",
+                    backgroundColor: "rgba(37, 99, 235, 0.2)",
+                    tension: 0.3,
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                plugins: { legend: { display: false } },
+              }}
+            />
+          </Card>
+
+          {/* BMI Chart */}
+          <Card title="BMI Trend">
+            <Line
+              data={{
+                labels: sortedMetricsCharts.map((m) => m.date),
+                datasets: [
+                  {
+                    label: "BMI",
+                    data: sortedMetricsCharts.map((m) =>
+                      (m.weight / (m.height / 100) ** 2).toFixed(1)
+                    ),
+                    borderColor: "rgb(239, 68, 68)",
+                    backgroundColor: "rgba(239, 68, 68, 0.2)",
+                    tension: 0.3,
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                plugins: { legend: { display: false } },
+              }}
+            />
+          </Card>
+        </div>
+      )}
+
+      <MetricList
+        userMetrics={sortedMetricsTable}
+        onEdit={editMetric}
+        onDelete={deleteMetric}
       />
-    </Card>
-
-    {/* BMI Chart */}
-    <Card title="BMI Trend">
-      <Line
-        data={{
-          labels: metrics.map((m) => m.date),
-          datasets: [
-            {
-              label: "BMI",
-              data: metrics.map((m) => (m.weight / ((m.height / 100) ** 2)).toFixed(1)),
-              borderColor: "rgb(239, 68, 68)", // red
-              backgroundColor: "rgba(239, 68, 68, 0.2)",
-              tension: 0.3,
-            },
-          ],
-        }}
-        options={{ responsive: true, plugins: { legend: { display: false } } }}
-      />
-    </Card>
-  </div>
-)}
-
-
-      <MetricList userMetrics={metrics} onEdit={editMetric} onDelete={deleteMetric} />
     </div>
   );
 }

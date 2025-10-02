@@ -78,7 +78,8 @@ export default function Dashboard() {
             <XAxis dataKey="day" />
             <YAxis />
             <Tooltip />
-            <Line type="monotone" dataKey="calories" stroke="#38BDF8" strokeWidth={3} />
+            <Line type="monotone" dataKey="calories" stroke="#38BDF8" strokeWidth={3}
+            />
           </LineChart>
         </ResponsiveContainer>
       </Card>

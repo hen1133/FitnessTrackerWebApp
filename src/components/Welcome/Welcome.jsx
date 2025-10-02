@@ -67,7 +67,7 @@ export default function Welcome() {
   </h2>
   <p className="mt-4 text-gray-600 dark:text-gray-300">
     Welcome to our fitness tracker app! 🚀  
-    We help you stay on top of your workouts, track health stats, 
+    We help you stay on top of your workouts, track health stats, Nutrition
     and achieve your goals while connecting with a supportive community.
   </p>
 </div>
